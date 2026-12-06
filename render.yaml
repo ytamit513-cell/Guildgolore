@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: oxy-mods-control
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/ping
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: AUTOLOAD_BOTS
+        value: "false"
